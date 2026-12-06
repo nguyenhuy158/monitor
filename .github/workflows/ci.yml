@@ -16,6 +16,7 @@ jobs:
   # `pnpm check` (tsc) is blocking; `pnpm build`, then `pnpm e2e` in its own
   # job (build FE, schema D1 local, SSO/Odoo gia + wrangler dev).
   check:
-    uses: nguyenhuy158/kit/.github/workflows/check.yml@v0.6.4
+    uses: nguyenhuy158/kit/.github/workflows/check.yml@ci/cached-chromium
     with:
+      run-lint: false
       run-e2e: true
