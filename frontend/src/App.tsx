@@ -1,3 +1,4 @@
+import { identifyUser, resetUser } from '@huyab/analytics'
 import { lazy, Suspense, useEffect, useState, useMemo, useCallback } from 'react'
 import { Plus, Copy, Mail, Edit2, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw, Search, X, MoreVertical, LogOut, PackageOpen, LayoutDashboard, Settings, BellRing, BarChart3, Activity, Server, Clock, ChevronUp, ChevronDown, ListTree } from 'lucide-react'
 import { Card, CardHeader, Table, Metric, Badge, HeaderBar, Button, Modal, Input, Field, Select, RadioGroup, Pagination, Menu, Avatar, Skeleton, EmptyState, cn, Combobox, BottomNav, Switch, type BadgeTone } from '@ui'
@@ -185,6 +186,7 @@ export default function App() {
       .then(data => {
         if (data.authenticated) {
           setUser(data)
+          void identifyUser({ id: data.email, name: data.email, email: data.email })
           if (data.settings) setUserSettings(data.settings)
         }
       })
@@ -606,7 +608,10 @@ export default function App() {
                     label: 'Đăng xuất',
                     icon: <LogOut className="size-4" />,
                     destructive: true,
-                    onSelect: () => window.location.href = 'https://auth.huyab.cfd/logout'
+                    onSelect: () => {
+                      void resetUser()
+                      window.location.href = 'https://auth.huyab.cfd/logout'
+                    }
                   }
                 ]}
               />
